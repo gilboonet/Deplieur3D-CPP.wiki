@@ -2,6 +2,12 @@
 
 Le Déplieur 3d est la réécriture du Déplieur (voir [ici](https://github.com/gilboonet/Deplieur-CPP/wiki/Fran%C3%A7ais)) auquel il ajoute une vue 3d, ce qui permet de pouvoir l'utiliser de façon autonome (sans devoir passer par Wings 3d pour "colorier" les différentes pièces).
 
+C'est un projet personnel que je tiens à partager librement, c'est pourquoi son code source est libre, et il est mis à disposition du public aussi bien sous la forme d'une application html/javascript utilisable directement depuis un navigateur internet, que sous la forme de logiciel à installer (version Windows et Linux, je ne ferai pas de version Mac même si j'ai pu compiler et tester sur cette plateforme).
+
+Précisions sur le fichier .obj à utiliser : 
+- Le dépliage numérique utilise un fichier 3d qu'il décompose en facettes, et la plus importante source de provenance de ces fichiers sont les sites internet proposant des ressources pour l'impression 3d. Or, les techniques d'impression peuvent atteindre des résolutions extrêmement fines, ce qui fait que ces fichiers comportent souvent un très grand nombre de facettes. Paradoxelement, le dépliage numérique génère des gabarits destinés à être assemblés à la main, donc ils doivent comporter un nombre de facettes compatibles, soit environ des facettes d'arêtes de plusieurs centimètres et d'un nombre total inférieur à 2000, le plus souvent environ 500, voire jusqu'à 200. Les fichiers .obj doivent donc comporter au maximum 2000 facettes, si possible triangulaires (sinon, le logiciel triangularisera ce qui augmentera leur nombre). Pour réduire le nombre d'un fichier 3d, l'exporter en .obj triangulaire, il y a de nombreuses solutions. 
+- Le dépliage numérique s'appuie sur un algorithme nécessitant que le volume soit tel qu'aucune arête de soit partagée par plus de deux facettes, ce qui créé une T-jonction qui rend impossible la mise à plat, le volume est alors impossible à obtenir dans le monde réel. Pour la réduction du nombre de facettes, la triangularisation, la suppression des problèmes de T-jonction et l'export au format obj, il existe de nombreuses solutions, pour ma part j'utilise MeshLab, mais Blender fait aussi la même chose. Je vous invite à vous former à l'un de ces logiciels ou tout autre pour pouvoir travailler vos volumes de façon à les rendre utilisables avec le Déplieur 3d.
+- Les dimensions du volume sont un élément
 
 # 1. Description de l'interface
 L'interface du Déplieur 3d est composée de 5 zones,
@@ -83,6 +89,8 @@ La barre d'icônes elle-même peut être masquée en faisant glisser vers la gau
   - Un message est affiché dans la barre de statut dans tous les cas.
 
   - Lors d'un zoom où seule une partie du volume est visible, il est possible qu'une facette qui n'est visible que partiellement soit matérialisée par plus d'un triangle, de cela peut résulter un décalage lors d'une opération, il est donc préférable de n'agir que sur des facettes entièrement visibles dans la vue, même si cela n'est pas obligatoire.
+
+  - Il peut être intéressant d'agrandir la surface de la vue 3d pour être à l'aise lors de son utilisation, pour cela on peut agrandir ou même maximiser la fenêtre de l'application, agrandir la vue elle-même en déplaçant la ligne horizontale qui est à sa droite, et enfin réduire ou cacher les autres zones. De même quand la vue 3d n'est plus utile elle peut être tout autant réduite, voire cachée.
 
 ## 4. Vue 2d
 
