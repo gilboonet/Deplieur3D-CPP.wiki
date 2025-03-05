@@ -13,13 +13,15 @@ Précisions sur le fichier .obj à utiliser :
 
 # 1. Description de l'interface
 L'interface du Déplieur 3d est composée de 5 zones,
-![]("https://github.com/gilboonet/Deplieur3D-CPP/blob/7dafaf881401c61c9dd2d2d2a88ea8314f84587d/DEPLIEUR_DOC_INTERFACE_1.png")
-## 1. Barre d'icônes
-## 2. (Vue) Tableau des couleurs/pièces
-## 3. Vue 3d
-## 4. Vue 2d
-## 5. Barre de statut
-Ces zones ne sont pas déplaçables mais toutes (sauf la barre de statut) peuvent être masquées, et le tableau ainsi que les deux vues (2d et 3d) peuvent être redimensionnées, en déplaçant les lignes situées entre elles.
+![](https://github.com/gilboonet/Deplieur3D-CPP/blob/7dafaf881401c61c9dd2d2d2a88ea8314f84587d/DEPLIEUR_DOC_INTERFACE_1.png)
+- 1 Barre d'icônes
+- 2 (Vue) Tableau des couleurs/pièces
+- 3 Vue 3d
+- 4 Vue 2d
+- 5 Barre de statut
+
+- Ces zones ne sont pas déplaçables mais toutes (sauf la barre de statut) peuvent être masquées.
+- Les vues (tableau, 2d et 3d) peuvent être redimensionnées, en déplaçant les lignes situées entre elles.
 
 ![](https://github.com/gilboonet/Deplieur3D-CPP/blob/7dafaf881401c61c9dd2d2d2a88ea8314f84587d/DEPLIEUR_DOC_INTERFACE_2.png)
 ***
@@ -48,16 +50,18 @@ Tout à gauche, une zone formant une barre d'icônes permet d'effectuer les opé
     - Vérifier que toutes les languettes sont bien placées, si besoin éditer celles qui se chevauchent.
     - Sélectionner tous les chemins de coupe (contour rouge) et les simplifier (MAJ + J). Si l'opération s'est bien passée les pièces ont maintenant un fond légèrement gris, prévu pour faciliter la détection du "print then cut".
     - Ajouter autant de pages que nécessaire, et sur chaque page, placer le design bien au milieu, verticalement et horizontalement.
-    - Pour un "print then cut", faire un export page
+    - Pour un "print then cut", faire un export png page en mode "par lots", résolution 144 ppp et importer dans le Design Space.
+    - pour imprimer, le faire directement depuis Inkscape.
+    - pour créer un fichier .pdf, faire sauver sous... et choisir le format .pdf.
 
 - <img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/resources/close.png" width="24" height="24" > "Quitter"
 
 En dessous des icônes se trouvent 3 boutons,
-```
- C pour la vue tableau des couleurs/pièces
-3d pour la vue 3d
-2d pour la vue 2d
-```
+
+-  C pour la vue tableau des couleurs/pièces
+- 3d pour la vue 3d
+- 2d pour la vue 2d
+
 permettant de montrer ou cacher la vue correspondante
 
 La barre d'icônes elle-même peut être masquée en faisant glisser vers la gauche la ligne qui se trouve à sa droite.
