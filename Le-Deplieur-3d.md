@@ -70,7 +70,7 @@ La barre d'icônes elle-même peut être masquée en faisant glisser vers la gau
   - **W** \<axe X\> **C**
   - **T** \<axe Y\> **U**
   - **A** \<axe Z\> **E**
-- Il est aussi possible de tourner la vue à l'aide de la souris en plaçant le curseur dans la vue 3d, gardant la molette appuyée tout en déplaçant la souris. Cependant, si le volume est étroit sur l'un des axes il peut devenir difficile d'obtenir ainsi tous les déplacements possible et il faut alors aussi utiliser le clavier.
+- Il est aussi possible de tourner la vue à l'aide de la souris en plaçant le curseur dans la vue 3d, gardant la molette appuyée tout en déplaçant la souris. Cependant, si le volume est étroit sur l'un des axes il peut devenir difficile d'obtenir ainsi tous les déplacements possibles et il faut alors aussi utiliser le clavier.
 
 - lorsque le curseur est au-dessus d'une facette, celle-ci s'assombrit, si elle fait partie d'une pièce la vue 2d indiquera la facette correspondante en l'assombrissant aussi.
 
@@ -81,6 +81,8 @@ La barre d'icônes elle-même peut être masquée en faisant glisser vers la gau
   - Si la facette est coloriée et de la même couleur que la couleur courante, on se retrouve dans le troisième cas, l'enlèvement à sa pièce.
   - Si la facette est coloriée et d'une autre couleur que la couleur courante qui n'est pas le défaut (blanc), le déplieur va tenter d'abord d'enlever la facette de sa pièce, et si cela a été possible il va ensuite tenter de l'ajouter à la pièce correspondant à la couleur courante.
   - Un message est affiché dans la barre de statut dans tous les cas.
+
+  - Lors d'un zoom où seule une partie du volume est visible, il est possible qu'une facette qui n'est visible que partiellement soit matérialisée par plus d'un triangle, de cela peut résulter un décalage lors d'une opération, il est donc préférable de n'agir que sur des facettes entièrement visibles dans la vue, même si cela n'est pas obligatoire.
 
 ## 4. Vue 2d
 
