@@ -31,9 +31,11 @@ Tout à gauche, une zone formant une barre d'icônes permet d'effectuer les opé
 - <img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/resources/close.png" width="24" height="24" > "Quitter"
 
 En dessous des icônes se trouvent 3 boutons,
-. C pour le tableau des couleurs/pièces
-. 3d pour la vue 3d
-. 2d pour la vue 2d
+```
+ C pour le tableau des couleurs/pièces
+3d pour la vue 3d
+2d pour la vue 2d
+```
 permettant de montrer ou cacher la vue correspondante
 
 La barre d'icônes elle-même peut être masquée en faisant glisser vers la gauche la ligne qui se trouve à sa droite.
@@ -43,11 +45,21 @@ La barre d'icônes elle-même peut être masquée en faisant glisser vers la gau
 - À la droite de la barre d'îcones se trouve une zone étroite dans laquelle il y a un tableau listant les différentes couleurs/pièces utilisées pour le projet courant.
 - J'utilise le terme "couleurs/pièces" parce que dans le Déplieur 3d, il y a unicité entre couleur et pièces, c'est-à-dire que toutes les  facettes d'une même couleur appartiennent à une même pièce (à la différence du Déplieur).
 - Une couleur s'entend ici uniquement de façon interne au Déplieur 3d, ce n'est qu'une façon de différencier les pièces et n'a aucune incidence sur le rendu du gabarit (cependant, chaque ligne comporte deux couleurs, et la deuxième qui est pour le moment inutilisée pourrait servir comme couleur pour le rendu si les utilisateurs le demandent).
-- La zone
+
+- Une ligne est consituée ainsi :
+  - son n°
+  - sa couleur (ainsi que sa couleur de rendu non utilisée pour le moment)
+  - le nombre de facettes qu'elle comporte
+  - son libellé
+
+- La zone ne peut pas être étendue au delà de la dernière colonne du tableau.
+- Au dessus du tableau se trouve une barre comportant un bouton "+" qui permet d'ajouter une nouvelle couleur/pièces.
+- Un dépliage consiste à ajouter autant de couleurs/pièces que nécessaire pour que la 1ère ligne ait 0 facettes.
 
 
 ## 3. Vue 3d
-- Après le tableau des couleurs/pièces, se trouve
+- Après le tableau des couleurs/pièces, se trouve une zone dans laquelle sera visualisé le volume en 3d.
+- Au début d'un projet, toutes les facettes sont blanches.
 
 ## 4. Vue 2d
 
