@@ -41,7 +41,14 @@ Tout à gauche, une zone formant une barre d'icônes permet d'effectuer les opé
 
 - <img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/resources/file_export.png" width="24" height="24" > "Exporter en SVG"
   - Crée le gabarit vectoriel représentant le dépliage, au format .svg.
-  - C'est un fichier svg simple, organisé de façon à pouvoir être
+  - C'est un fichier svg simple, organisé de façon à pouvoir être facilement utilisé avec une machine de découpe.
+  - Cependant, contrairement au gabarit généré par le Déplieur, il n'est pas directement utilisable par le Design Space Cricut qui n'accepte que les chemins, car il sauve les numéros sous la forme de textes et non pas de chemin. Mon idée est de privilégier le "print then cut" qui permet de produire des gabarits de bien meilleure qualité graphique et découpés plus rapidement que si le tracé et la découpe doivent être faits par la machine. Mais pour obtenir un gabarit utilisable en svg dans le design space il suffit d'ouvrir le fichier dans Inkscape, de sélectionner toutes les balises texte et de les convertir en vectoriel puis sauver. Si besoin je pourrais faire une version 100% chemin, le code existant déjà.
+  - Pour sauver le fichier en images png pour le "print then cut" il y q quelques petites manipulations à faire que je conseille d'ailleurs de faire pour tous les gabarits :
+    - Vérifier que tous les numéros sont correctement placés, si besoin déplacer ceux qui débordent d'une face ou d'une languette.
+    - Vérifier que toutes les languettes sont bien placées, si besoin éditer celles qui se chevauchent.
+    - Sélectionner tous les chemins de coupe (contour rouge) et les simplifier (MAJ + J). Si l'opération s'est bien passée les pièces ont maintenant un fond légèrement gris, prévu pour faciliter la détection du "print then cut".
+    - Ajouter autant de pages que nécessaire, et sur chaque page, placer le design bien au milieu, verticalement et horizontalement.
+    - Pour un "print then cut", faire un export page
 
 - <img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/resources/close.png" width="24" height="24" > "Quitter"
 
