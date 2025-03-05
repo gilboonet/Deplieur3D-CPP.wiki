@@ -5,7 +5,7 @@ Le Déplieur 3d est la réécriture du Déplieur (voir [ici](https://github.com/
 
 # 1. Description de l'interface
 L'interface du Déplieur 3d est composée de 5 zones,
-![](https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/DEPLIEUR_DOC_INTERFACE_1.png)
+<img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/DEPLIEUR_DOC_INTERFACE_1.png" width="24">
 ## 1. Barre d'icônes
 ## 2. Tableau des couleurs/pièces
 ## 3. Vue 3d
