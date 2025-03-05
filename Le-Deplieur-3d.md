@@ -1,3 +1,4 @@
+# Introduction
 **Le Deplieur 3d** est un logiciel permettant de créer un gabarit 2d vectoriel (format svg) à partir d'un volume sous la forme d'un fichier 3d (format obj). Le gabarit 2d sert à découper des pièces dans un matériau plat, papier, carton, tissu ou autre, dans le but de reconstituer le volume initial, à l'aide de pliages et assemblages des différentes pièces entre elles. Dans sa déclinaison papier, c'est une pratique popularitée sous le nom "papercraft". 
 
 Le Déplieur 3d est la réécriture du Déplieur (voir [ici](https://github.com/gilboonet/Deplieur-CPP/wiki/Fran%C3%A7ais)) auquel il ajoute une vue 3d, ce qui permet de pouvoir l'utiliser de façon autonome (sans devoir passer par Wings 3d pour "colorier" les différentes pièces).
@@ -5,9 +6,10 @@ Le Déplieur 3d est la réécriture du Déplieur (voir [ici](https://github.com/
 C'est un projet personnel que je tiens à partager librement, c'est pourquoi son code source est libre, et il est mis à disposition du public aussi bien sous la forme d'une application html/javascript utilisable directement depuis un navigateur internet, que sous la forme de logiciel à installer (version Windows et Linux, je ne ferai pas de version Mac même si j'ai pu compiler et tester sur cette plateforme).
 
 Précisions sur le fichier .obj à utiliser : 
-- Le dépliage numérique utilise un fichier 3d qu'il décompose en facettes, et la plus importante source de provenance de ces fichiers sont les sites internet proposant des ressources pour l'impression 3d. Or, les techniques d'impression peuvent atteindre des résolutions extrêmement fines, ce qui fait que ces fichiers comportent souvent un très grand nombre de facettes. Paradoxelement, le dépliage numérique génère des gabarits destinés à être assemblés à la main, donc ils doivent comporter un nombre de facettes compatibles, soit environ des facettes d'arêtes de plusieurs centimètres et d'un nombre total inférieur à 2000, le plus souvent environ 500, voire jusqu'à 200. Les fichiers .obj doivent donc comporter au maximum 2000 facettes, si possible triangulaires (sinon, le logiciel triangularisera ce qui augmentera leur nombre). Pour réduire le nombre d'un fichier 3d, l'exporter en .obj triangulaire, il y a de nombreuses solutions. 
+- Le dépliage numérique utilise un fichier 3d qu'il décompose en facettes, et la plus importante source de provenance de ces fichiers sont les sites internet proposant des ressources pour l'impression 3d. Or, les techniques d'impression peuvent atteindre des résolutions extrêmement fines, ce qui fait que ces fichiers comportent souvent un très grand nombre de facettes. Paradoxalement, le dépliage numérique génère des gabarits destinés à être assemblés à la main, donc ils doivent comporter un nombre de facettes compatibles, soit environ des facettes d'arêtes de plusieurs centimètres et d'un nombre total inférieur à 2000, le plus souvent environ 500, voire jusqu'à 200. Les fichiers .obj doivent donc comporter au maximum 2000 facettes, si possible triangulaires (sinon, le logiciel triangularisera ce qui augmentera leur nombre). Pour réduire le nombre d'un fichier 3d, l'exporter en .obj triangulaire, il y a de nombreuses solutions. 
 - Le dépliage numérique s'appuie sur un algorithme nécessitant que le volume soit tel qu'aucune arête de soit partagée par plus de deux facettes, ce qui créé une T-jonction qui rend impossible la mise à plat, le volume est alors impossible à obtenir dans le monde réel. Pour la réduction du nombre de facettes, la triangularisation, la suppression des problèmes de T-jonction et l'export au format obj, il existe de nombreuses solutions, pour ma part j'utilise MeshLab, mais Blender fait aussi la même chose. Je vous invite à vous former à l'un de ces logiciels ou tout autre pour pouvoir travailler vos volumes de façon à les rendre utilisables avec le Déplieur 3d.
-- Les dimensions du volume sont un élément
+- Les dimensions du volume sont un autre paradoxe du dépliage numérique en ceci qu'un fichier 3d notamment au format .obj ne possède pas de dimensions "physique", les données sont dans une unité abstraite. Pour ma part depuis que j'utilise le format .obj pour la fabrication numérique, j'ai décidé de considérer que les unités d'un fichier .obj est 1 unité = 1 mm. Lors de la création d'un projet, une fois le fichier .obj choisi, celui-ci est chargé, il est alors possible de visualiser ses dimensions en entrant 1 dans la zone de saisie "Echelle" située premier en haut de la vue 2d, et de faire (appuyer sur la touche) "Entrée". Les dimensions sont alors affichées en bas dans la barre de statut en mm. Vous aurez compris que pour chager l'échelle du volume il suffit de changer l'échelle 1 pour une autre valeur, 2 pour la multiplier par 2, 0.5 pour la diviser par 2. Si un gabarit a déjà été créé, il change de dimension, et il ne reste plus qu'à adapter les pièces.
+
 
 # 1. Description de l'interface
 L'interface du Déplieur 3d est composée de 5 zones,
@@ -31,10 +33,15 @@ Tout à gauche, une zone formant une barre d'icônes permet d'effectuer les opé
 
 - <img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/resources/file_open.png" width="24" height="24" > "Ouvrir projet"
   - Demande un fichier .obj.dep qui sera chargé, et affiché dans les différentes vues.
+  - Si la couleur défaut (blanc) contient des facettes c'est que certaines facettes ont besoin d'être ajoutée aux pièces existantes ou à de nouvelles pièces.
+  - Pour le moment les marges servant de repère pour la découpe "print then cut" des machines de découpe ne sont pas sauvegardées, il faut les remettre si besoin.
 
 - <img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/resources/file_save.png" width="24" height="24" > "Sauver projet"
+  - Sauvegarde les données du projet dans un fichier au format ".obj.dep". Ce format est une façon de solutionner le problème de la récupération du volume utilisé dans un dépliage, en ceci que c'est un format compatible avec le format .obj, il suffit de l'ouvrir comme fichier .obj, ou si besoin de le renommer .obj pour l'ouvrir dans un logiciel d'édition 3d.
 
 - <img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/resources/file_export.png" width="24" height="24" > "Exporter en SVG"
+  - Crée le gabarit vectoriel représentant le dépliage, au format .svg.
+  - C'est un fichier svg simple, organisé de façon à pouvoir être
 
 - <img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/resources/close.png" width="24" height="24" > "Quitter"
 
