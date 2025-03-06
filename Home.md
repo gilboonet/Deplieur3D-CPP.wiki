@@ -3,7 +3,7 @@
 
 Le Déplieur 3d est la réécriture du Déplieur (voir [ici](https://github.com/gilboonet/Deplieur-CPP/wiki/Fran%C3%A7ais)) auquel il ajoute une vue 3d, ce qui permet de pouvoir l'utiliser de façon autonome (sans devoir passer par Wings 3d pour "colorier" les différentes pièces).
 
-C'est un projet personnel que je tiens à partager librement, c'est pourquoi son code source est libre, et il est mis à disposition du public aussi bien sous la forme d'une application html/javascript utilisable directement depuis un navigateur internet, que sous la forme de logiciel à installer (version Windows et Linux, je ne ferai pas de version Mac même si j'ai pu compiler et tester sur cette plateforme).
+C'est un projet personnel que je tiens à partager librement, c'est pourquoi son code source est libre, et il est mis à disposition du public aussi bien sous la forme d'une application html/javascript utilisable directement depuis un navigateur internet, que sous la forme de logiciel à installer (version Windows et Linux).
 
 Précisions sur le fichier .obj à utiliser : 
 - Le dépliage numérique utilise un fichier 3d qu'il décompose en facettes, et la plus importante source de provenance de ces fichiers sont les sites internet proposant des ressources pour l'impression 3d. Or, les techniques d'impression peuvent atteindre des résolutions extrêmement fines, ce qui fait que ces fichiers comportent souvent un très grand nombre de facettes. Paradoxalement, le dépliage numérique génère des gabarits destinés à être assemblés à la main, donc ils doivent comporter un nombre de facettes compatibles, soit environ des facettes d'arêtes de plusieurs centimètres et d'un nombre total inférieur à 2000, le plus souvent environ 500, voire jusqu'à 200. Les fichiers .obj doivent donc comporter au maximum 2000 facettes, si possible triangulaires (sinon, le logiciel triangularisera ce qui augmentera leur nombre). Pour réduire le nombre d'un fichier 3d, l'exporter en .obj triangulaire, il y a de nombreuses solutions. 
@@ -146,7 +146,8 @@ La barre d'icônes elle-même peut être masquée en faisant glisser vers la gau
 
   - Chaque pièce est numérotée, et il est possible de déplacer ce numéro en le faisant glisser, même si pour le moment ce numéro n'es pas encore dans le gabarit exporté (à venir).
 
-  - En haut de la vue se trouve une barre d'outils
+  - En haut de la vue se trouve une barre d'outils, outre les boutons gérant les pages, cette barre permet de configurer le gabarit avec trois éléments d'interface :
+    - La zone d'édition "Echelle" déjà mentionnée dans l'introduction, permet de modifier à la volée les dimensions du volume ce qui a une répercussion immédiate sur le gabarit. Pour cela, il faut entrer une valeur numérique dans la zone et valider. La valeur 1 permet d'afficher (dans la barre de statut) les dimensions actuelles en mm du volume, et toute autre valeur permet de les modifier, si c'est une valeur < 1 les dimensions seront réduites, et si c'est une valeur > 1 elles seront agrandies. A noter que chaque valeur entrée dans la zone d'édition "Echelle" se base sur les dimensions courantes du volume et non celles obtenues lors du début de la sessions que ça ait été par la création d'un nouveau projet ou le chargement d'un projet existant. De plus, lors de la sauvegarde, ce sont les dimensions courantes des facettes 2d qui sont sauvées, les dimensions 3d ne sont elles jamais modifiées.
 
 ## 5. Barre de statut
 - La barre de statut est une zone apportant des informations à surveiller lorsque l'on fait des opérations, par exemple quand on tente d'ajouter une facette à une pièce, en cas de chevauchement, cela y sera indiqué.
