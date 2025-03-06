@@ -8,7 +8,7 @@ C'est un projet personnel que je tiens à partager librement, c'est pourquoi son
 Précisions sur le fichier .obj à utiliser : 
 - Le dépliage numérique utilise un fichier 3d qu'il décompose en facettes, et la plus importante source de provenance de ces fichiers sont les sites internet proposant des ressources pour l'impression 3d. Or, les techniques d'impression peuvent atteindre des résolutions extrêmement fines, ce qui fait que ces fichiers comportent souvent un très grand nombre de facettes. Paradoxalement, le dépliage numérique génère des gabarits destinés à être assemblés à la main, donc ils doivent comporter un nombre de facettes compatibles, soit environ des facettes d'arêtes de plusieurs centimètres et d'un nombre total inférieur à 2000, le plus souvent environ 500, voire jusqu'à 200. Les fichiers .obj doivent donc comporter au maximum 2000 facettes, si possible triangulaires (sinon, le logiciel triangularisera ce qui augmentera leur nombre). Pour réduire le nombre d'un fichier 3d, l'exporter en .obj triangulaire, il y a de nombreuses solutions. 
 - Le dépliage numérique s'appuie sur un algorithme nécessitant que le volume soit tel qu'aucune arête de soit partagée par plus de deux facettes, ce qui créé une T-jonction qui rend impossible la mise à plat, le volume est alors impossible à obtenir dans le monde réel. Pour la réduction du nombre de facettes, la triangularisation, la suppression des problèmes de T-jonction et l'export au format obj, il existe de nombreuses solutions, pour ma part j'utilise MeshLab, mais Blender fait aussi la même chose. Je vous invite à vous former à l'un de ces logiciels ou tout autre pour pouvoir travailler vos volumes de façon à les rendre utilisables avec le Déplieur 3d.
-- Les dimensions du volume sont un autre paradoxe du dépliage numérique en ceci qu'un fichier 3d notamment au format .obj ne possède pas de dimensions "physique", les données sont dans une unité abstraite. Pour ma part depuis que j'utilise le format .obj pour la fabrication numérique, j'ai décidé de considérer que les unités d'un fichier .obj est 1 unité = 1 mm. Lors de la création d'un projet, une fois le fichier .obj choisi, celui-ci est chargé, il est alors possible de visualiser ses dimensions en entrant 1 dans la zone de saisie "Echelle" située premier en haut de la vue 2d, et de faire (appuyer sur la touche) "Entrée". Les dimensions sont alors affichées en bas dans la barre de statut en mm. Vous aurez compris que pour chager l'échelle du volume il suffit de changer l'échelle 1 pour une autre valeur, 2 pour la multiplier par 2, 0.5 pour la diviser par 2. Si un gabarit a déjà été créé, il change de dimension, et il ne reste plus qu'à adapter les pièces.
+- Les dimensions du volume sont un autre paradoxe du dépliage numérique en ceci qu'un fichier 3d notamment au format .obj ne possède pas de dimensions "physique", les données sont dans une unité abstraite. Pour ma part depuis que j'utilise le format .obj pour la fabrication numérique, j'ai décidé de considérer que les unités d'un fichier .obj est 1 unité = 1 mm. Lors de la création d'un projet, une fois le fichier .obj choisi, celui-ci est chargé, il est alors possible de visualiser ses dimensions en entrant 1 dans la zone de saisie "Echelle" située premier en haut de la vue 2d, et de faire (appuyer sur la touche) "Entrée". Les dimensions sont alors affichées en bas dans la barre de statut en mm. Pour chager l'échelle du volume il suffit de changer l'échelle 1 pour une autre valeur, 2 pour la multiplier par 2, 0.5 pour la diviser par 2. Si un gabarit a déjà été créé, il change de dimension, et il ne reste plus qu'à adapter les pièces.
 
 
 # 1. Description de l'interface
@@ -36,7 +36,7 @@ Tout à gauche, une zone formant une barre d'icônes permet d'effectuer les opé
 - <img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/resources/file_open.png" width="24" height="24" > "Ouvrir projet"
   - Demande un fichier .obj.dep qui sera chargé, et affiché dans les différentes vues.
   - Si la couleur défaut (blanc) contient des facettes c'est que certaines facettes ont besoin d'être ajoutée aux pièces existantes ou à de nouvelles pièces.
-  - Pour le moment les marges servant de repère pour la découpe "print then cut" des machines de découpe ne sont pas sauvegardées, il faut les remettre si besoin.
+  - Pour le moment l'option mettant les marges servant de repère pour la découpe "print then cut" des machines de découpe n'est pas sauvegardées, il faut la sélectionner si besoin.
 
 - <img src="https://github.com/gilboonet/Deplieur3D-CPP/blob/a1ad999c4e9b77ae8596982d28ad707377cdcd28/resources/file_save.png" width="24" height="24" > "Sauver projet"
   - Sauvegarde les données du projet dans un fichier au format ".obj.dep". Ce format est une façon de solutionner le problème de la récupération du volume utilisé dans un dépliage, en ceci que c'est un format compatible avec le format .obj, il suffit de l'ouvrir comme fichier .obj, ou si besoin de le renommer .obj pour l'ouvrir dans un logiciel d'édition 3d.
@@ -79,8 +79,8 @@ La barre d'icônes elle-même peut être masquée en faisant glisser vers la gau
   - son libellé
 
 - La zone ne peut pas être étendue au delà de la dernière colonne du tableau.
-- Au dessus du tableau se trouve une barre comportant un bouton "+" qui permet d'ajouter une nouvelle couleur/pièces.
-- Un dépliage consiste à ajouter autant de couleurs/pièces que nécessaire pour que la 1ère ligne ait 0 facettes.
+- Au dessus du tableau se trouve une barre comportant un bouton "+" qui permet d'ajouter une nouvelle couleur/pièce.
+- Un dépliage consiste à ajouter autant de couleurs/pièces que nécessaire pour que la 1ère ligne n'ait plus de facettes.
 
 
 ## 3. Vue 3d
@@ -111,8 +111,42 @@ La barre d'icônes elle-même peut être masquée en faisant glisser vers la gau
   - Il peut être intéressant d'agrandir la surface de la vue 3d pour être à l'aise lors de son utilisation, pour cela on peut agrandir ou même maximiser la fenêtre de l'application, agrandir la vue elle-même en déplaçant la ligne horizontale qui est à sa droite, et enfin réduire ou cacher les autres zones. De même quand la vue 3d n'est plus utile elle peut être tout autant réduite, voire cachée.
 
 ## 4. Vue 2d
+  - Tout à droite, se trouve une zone contenant la version à plat du volume.
+  - La vue 2d affiche au départ un cadre bleu qui sert de repère pour placer les pièces à venir dans le format de page qu'aura le gabarit, pour le moment c'est uniquement du A4. (il est possible de changer le format de page du gabarit en éditant le fichier du projet). Ce cadre bleu n'est qu'un repère et n'a aucune incidence dans les traitements du Déplieur 3d.
+
+  - Deux boutons, "+" et "-", situés dans la barre d'outils en haut de la vue, permettent :
+    - pour le "+", d'ajouter une page (un cadre de page) vers la droite
+    - pour le "-", de supprimer la dernière page ajoutée
+  - Le champ de la vue peut être modifié ainsi :
+    - zoom vers l'avant en appuyant sur la touche "+" du pavé numérique (cliquer dans la vue préalablement si besoin)
+    - zoom vers l'arrière en appuyant sur la touche "-" du pavé numérique
+    - il n'y a pas d'option de rotation du gabarit
+
+  - Au début d'un projet quand il n'y a que la couleur par défaut, qui est le blanc, et représente les facettes non utilisées, les facettes ne sont pas visibles, et elles apparaissent au fur et à mesure qu'elles sont ajoutées à des couleurs/pièces.
+  - Cependant, dans la vue 2d les facettes ne sont pas manipulées directement, ce sont les pièces que l'on manipule à l'aide de la souris.
+  - Dès qu'une pièce est créée elle est affichée dans la vue 2d, si elle n'est pas visible, dézoomer ou déplacer les ascenseurs sur les bords de la vue jusqu'à ce qu'elle apparaisse.
+  - Quand le curseur est sur une une facette, celle-ci est assombrie de même que la face correspondante de la vue 3d.
+  - Pour déplacer une pièce, il suffit de placer le curseur au-dessus d'elle, de presser sans relâcher et faire glisser la souris qui va alors déplacer la pièce jusqu'à ce qu'on relâche le bouton de la souris.
+  - Pour sélectionner une pièce il suffit de placer le curseur au-dessus d'elle, puis de cliquer, la pièce va alors avoir des bords plus épais, et elle devient la pièce courante.
+  - Pour tourner la pièce courante :
+    - vers la gauche, appuyer sur la touche "/" du pavé numérique.
+    - vers la droite, appuyer sur la touche "*" du pavé numérique.
+    - garder la roulette de la souris appuyée et déplacer la souris puis relâcher la roulette.
+
+  - Une pièce est composée de facettes jointes par leurs arêtes et si l'on est dans un mode avec languettes, les arêtes extérieures peuvent accueillir une languette trapézoïdale.
+  - Les arêtes intérieures sont matérialisées de deux façons, soit avec des pointillés --- pour les plis Montagne, soit avec des pointillés point point, -.. pour les plis vallée (noms montagne et vallée issu de l'origami).
+  - Une fois les pièces découpées il faudra plier ces arêtes internes en respectant la règle qui veut qu'on fasse les plis montagne dans un sens et les plis vallée dans l'autre.
+  - Si l'on veut avoir les numéros  à l'intérieur il faut généralement faire les plis montagne à l'intérieur, sinon inverser.
+  - Les arêtes extérieures sont numérotées de façon à faciliter l'assemblage qui se fait après le pliage, en collant les arêtes de même numéro, généralement d'abord en commençant pas les arêtes d'une même pièce, puis entre pièces.
+
+  - Quand le curseur est sur une arête extérieure, une ligne orange pointillée apparait si l'arête correspondante est dans le gabarit, dézoomer si besoin pour voir où elle se trouve.
+  - Quand le curseur est sur une arête extérieure, il se transforme en trait entre deux flèches opposées. Si l'on clique sur l'arête, le Déplieur 3d va essayer d'ajouter la facette correspondante à la pièce de l'arête.
+  - Quand le curseur est sur une arête intérieure, il se transforme pareillement en trait entre deux flèches opposées. Si l'on clique sur l'arête, le Déplieur 3d va scinder la pièce de l'arête en deux, ce qui crééra une nouvelle pièce, il faudra parfois zoomer pour la visualiser.
+  - Attention, ne scindez une pièce en deux que si cela vous est utile, parce que l'opération inverse n'est pas disponible, il faudra ajouter les facettes une à une si vous devez les remettre dans leur pièce initiale.
+
+  - Chaque pièce est numérotée, et il est possible de déplacer ce numéro en le faisant glisser, même si pour le moment ce numéro n'es pas encore dans le gabarit exporté (à venir).
+
+  - En haut de la vue se trouve une barre d'outils
 
 ## 5. Barre de statut
-
-
-# 2. Utilisation
+- La barre de statut est une zone apportant des informations à surveiller lorsque l'on fait des opérations, par exemple quand on tente d'ajouter une facette à une pièce, en cas de chevauchement, cela y sera indiqué.
